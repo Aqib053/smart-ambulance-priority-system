@@ -49,7 +49,8 @@ smart-ambulance/
 │   └── models/
 │       └── ambulance_best.pt   (download separately)
 ├── frontend/
-│   └── hospital_dashboard.html
+│   ├── hospital-dashboard.html
+│   └── signal-dashboard.html
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -118,7 +119,8 @@ python detection/detect_ambulance.py
 ### Open Hospital Dashboard
 Open the following file in a browser:
 ```
-frontend/hospital_dashboard.html
+frontend/hospital-dashboard.html
+│   └── signal-dashboard.html
 ```
 
 ---

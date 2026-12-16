@@ -14,3 +14,4 @@ datasets/
 # Large model files (optional)
 *.pt
 
+*.cache
