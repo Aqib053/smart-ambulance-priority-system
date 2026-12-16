@@ -27,11 +27,16 @@
 
 <script>
 async function updateSignal() {
-  const res = await fetch("http://127.0.0.1:8000/signal/state");
-  const data = await res.json();
-
   const signal = document.getElementById("signal");
   const status = document.getElementById("status");
+  let data;
+  try {
+    const res = await fetch("http://127.0.0.1:8000/signal/state");
+    data = await res.json();
+  } catch (e) {
+    status.innerText = "⚠️ Backend unreachable";
+    return;
+  }
 
   if (data.SIG_01 === "GREEN") {
     signal.className = "signal green";

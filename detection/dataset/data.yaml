@@ -1,4 +1,4 @@
-path: /Users/aqib/smart-ambulance/detection/dataset
+path: .  # relative to this file; run training from detection/dataset
 
 train: train/images
 val: train/images

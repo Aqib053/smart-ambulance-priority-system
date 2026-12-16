@@ -46,9 +46,16 @@
 let etaInterval = null;
 
 async function updateHospitalAlert() {
-  const res = await fetch("http://127.0.0.1:8000/hospital/alert");
-  const data = await res.json();
+  let data;
+  try {
+    const res = await fetch("http://127.0.0.1:8000/hospital/alert");
+    data = await res.json();
+  } catch (e) {
+    document.getElementById("status").innerText = "⚠️ Backend unreachable";
+    return;
+  }
 
+  const eta = document.getElementById("eta");
   const status = document.getElementById("status");
   const details = document.getElementById("details");
   const eta = document.getElementById("eta");
@@ -63,13 +70,15 @@ async function updateHospitalAlert() {
       <b>Severity:</b> ${data.severity}
     `;
 
-    startETA(data.eta_seconds);
+    if (!etaInterval) startETA(data.eta_seconds);
     ackBtn.style.display = "inline-block";
   }
   else if (data.status === "ACKNOWLEDGED") {
     status.className = "ack";
     status.innerText = "🟡 ER PREPARATION IN PROGRESS";
     ackBtn.style.display = "none";
+    stopETA();
+    eta.innerText = "";
   }
   else {
     status.className = "idle";
@@ -82,6 +91,7 @@ async function updateHospitalAlert() {
 }
 
 function startETA(seconds) {
+  const eta = document.getElementById("eta");
   let remaining = seconds;
   stopETA();
 
